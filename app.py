@@ -81,7 +81,7 @@ def create_compra():
                 "data": datetime.now()
             }
     x = collectionCompra.insert_one(mydoc)
-    print("Documento inserido com ID ", x.inserted_id)
+    print("Documento compra inserido com ID ", x.inserted_id)
 
 def countDocuments(mycol):
     return mycol.count_documents({})
