@@ -65,6 +65,13 @@ while True:
 
         if sub == "1":
             compras.create_compra()
+        
+        if sub == "2":
+            compras.read_compras()
+        if sub == "3":
+            compras.update_compras()
+        if sub == "4":
+            compras.delete_compras()
 
     elif op.upper() == "S":
         break
