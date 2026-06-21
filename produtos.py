@@ -33,8 +33,35 @@ def create_produto():
     result = collectionProduto.insert_one(doc)
     print("Inserido:", result.inserted_id)
 
-def update_produto():
-    return
+def update_produto(id):
+    produto = collectionProduto.find_one({"id": id})
+    if not produto:
+        print("Produto não encontrado")
+        return
+
+    novo_nome = input("Novo nome: ")
+    nova_descricao = input("Nova descrição: ")
+    novo_preco = input("Novo preço: ")
+    novo_idVendedor = input("Novo ID vendedor (-1 para listar): ")
+
+    if novo_idVendedor == "-1":
+        list_vendedores()
+        novo_idVendedor = input("Novo ID vendedor: ")
+
+    update = {}
+
+    if novo_nome:
+        update["nome"] = novo_nome
+    if nova_descricao:
+        update["descricao"] = nova_descricao
+    if novo_preco:
+        update["preco"] = float(novo_preco)
+    if novo_idVendedor:
+        update["idVendedor"] = int(novo_idVendedor)
+
+    if update:
+        collectionProduto.update_one({"id": id}, {"$set": update})
+        print("Atualizado com sucesso")
 
 
 def read_produto(nome=None):

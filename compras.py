@@ -38,7 +38,6 @@ def update_compra(id):
 
     update = {}
 
-    # Atualizar produto
     novo_idProduto = input("Novo ID produto (Enter para manter): ")
     if novo_idProduto:
         produto = collectionProduto.find_one({"id": int(novo_idProduto)})
@@ -47,8 +46,8 @@ def update_compra(id):
         else:
             update["idProduto"] = int(novo_idProduto)
             update["preco_compra"] = produto["preco"]
+            
 
-    # Atualizar usuário
     novo_idUsuario = input("Novo ID usuário (Enter para manter): ")
     if novo_idUsuario:
         usuario = collectionUsuario.find_one({"id": int(novo_idUsuario)})

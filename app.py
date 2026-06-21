@@ -54,24 +54,42 @@ while True:
                 
                 produtos.update_produto(id)
                 break
-            produtos.update_produto(id)
         elif sub == "4":
             nome = input("Nome: ")
             produtos.delete_produto(nome)
 
     elif op == "3":
-        print("1-Create Compra")
+        print("1-Create\n2-Read\n3-Update\n4-Delete")
         sub = input("Opção: ")
 
         if sub == "1":
             compras.create_compra()
-        
-        if sub == "2":
+        elif sub == "2":
             compras.read_compras()
-        if sub == "3":
-            compras.update_compras()
-        if sub == "4":
-            compras.delete_compras()
+        elif sub == "3":
+            while True:
+                entrada = input("Digite o ID da Compra (-1 para listar, 0 para sair): ")
+                id = int(entrada)
+                if id == -1:
+                    compras.read_compras()
+                    continue
+                if id == 0:
+                    break
+
+                compras.update_compra(id)
+                break
+        elif sub == "4":
+            while True:
+                entrada = input("Digite o ID da Compra (-1 para listar, 0 para sair): ")
+                id = int(entrada)
+                if id == -1:
+                    compras.read_compras()
+                    continue
+                if id == 0:
+                    break
+
+                compras.delete_compra(id)
+                break
 
     elif op.upper() == "S":
         break
