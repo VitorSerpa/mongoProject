@@ -117,4 +117,7 @@ def create_compra():
     }
 
     result = collectionCompra.insert_one(doc)
+
+    collectionProduto.update_one({"id": idProduto}, {"$inc": {"quantidadeVendas": 1}})
+
     print("Compra inserida:", result.inserted_id)
